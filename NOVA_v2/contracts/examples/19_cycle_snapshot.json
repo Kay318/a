@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0",
+  "cycle_id": "cycle-demo-01",
+  "operation_id": "op-demo-01",
+  "script_id": "script-demo-01",
+  "state": "STOPPED",
+  "attempt_index": 0,
+  "max_retries": 3,
+  "retry_count": 0,
+  "current_run_id": "run-demo-00",
+  "run_ids": [
+    "run-demo-00"
+  ],
+  "reason_code": "INCONCLUSIVE",
+  "state_version": 6
+}

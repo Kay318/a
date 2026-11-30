@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.0",
+  "analysis_id": "analysis-demo-01",
+  "run_id": "run-demo-00",
+  "report_id": "rpt-demo-00",
+  "classification": "INCONCLUSIVE",
+  "reason_code": "INSUFFICIENT_EVIDENCE",
+  "summary": "합성 예시에서는 절차 오류를 확정할 근거가 없어 중지한다",
+  "evidence_refs": [
+    "raw-rpt:/synthetic/checks/0"
+  ],
+  "script_locations": [],
+  "repair_eligible": false,
+  "protected_baseline_sha256": "5b3a54b48c8e56796cbb55a21ce13c84c21f151dde6fe586bdac53ad14f56a94",
+  "knowledge_sources": [
+    {
+      "source_id": "rst-demo",
+      "source_kind": "RST",
+      "sha256": "0b90a896d3fb931fbab9ee5f1d986d3102ce096104c4c3326972d0c20e9a6686",
+      "mapping_version": null,
+      "ref": "synthetic.rst#example"
+    }
+  ]
+}

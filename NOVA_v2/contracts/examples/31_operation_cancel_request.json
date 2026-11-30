@@ -1,0 +1,5 @@
+{
+  "schema_version": "2.0",
+  "client_command_id": "cmd-demo-cancel-01",
+  "reason": "USER_REQUEST"
+}

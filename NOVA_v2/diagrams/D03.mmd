@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant U as WebView2
+ participant G as API와 Tool
+ participant C as LocalController
+ participant N as IPC와 Adapter
+ U->>G: 조작 프롬프트
+ G->>G: command와 args 및 자원 정책 검사
+ G->>C: device.command
+ C->>N: 인증된 Pipe request
+ N->>N: 중복 검사와 기존 명령 dispatch
+ N-->>C: 실제 command result
+ C-->>G: 결과와 관측 시각
+ G-->>U: 응답 또는 SSE 상태

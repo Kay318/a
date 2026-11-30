@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0",
+  "request_id": "req-demo-01",
+  "trace_id": "trace-demo-01",
+  "operation_id": "op-demo-01",
+  "type": "response",
+  "ok": false,
+  "error": {
+    "code": "REVISION_CONFLICT",
+    "message": "선택 문서가 변경되었습니다",
+    "retryable": false,
+    "details": {
+      "current_revision": "rev-demo-03"
+    }
+  }
+}

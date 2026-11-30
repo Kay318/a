@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.0",
+  "report_id": "rpt-demo-00",
+  "run_id": "run-demo-00",
+  "source_artifact_id": "artifact-rpt-demo-00",
+  "source_sha256": "39a122edaa3d497701ff693285f961e09ff1d5b027828cb2af9d0fd4e2d48aa7",
+  "source_schema_version": "synthetic-v1",
+  "mapping_version": "synthetic-map-v1",
+  "raw_outcome": "FAIL",
+  "outcome": "FAIL",
+  "steps": [
+    {
+      "step_ref": "step-demo-01",
+      "description": "합성 절차 완료",
+      "status": "COMPLETED",
+      "evidence_refs": [
+        "raw-rpt:/synthetic/steps/0"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check_ref": "check-demo-01",
+      "key": "SYNTHETIC_IBD_KEY",
+      "observed_value": 2,
+      "raw_result_ref": "raw-rpt:/synthetic/checks/0",
+      "outcome": "FAIL"
+    }
+  ],
+  "evidence_refs": [
+    "raw-rpt:/synthetic"
+  ]
+}

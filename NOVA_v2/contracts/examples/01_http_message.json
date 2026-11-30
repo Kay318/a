@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.0",
+  "client_message_id": "msg-demo-01",
+  "intent": "SCRIPT_MODIFY",
+  "message": "선택한 테스트의 절차 오류를 검토해 수정해 줘",
+  "nova_instance_id": "nova-demo-01",
+  "device_ref": "device-demo-01",
+  "selected_script_id": "script-demo-01"
+}

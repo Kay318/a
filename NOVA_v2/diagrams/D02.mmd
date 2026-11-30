@@ -1,0 +1,16 @@
+flowchart LR
+ subgraph PC[Windows 사용자 PC]
+ U[WebView2]
+ C[향후 Python Connector]
+ P[기존 Named Pipe IPC와 Adapter]
+ C --> P
+ end
+ subgraph SERVER[향후 회사 중앙 서버]
+ A[FastAPI LangGraph RAG]
+ R[RemoteNovaController]
+ M[WSS 연결 관리자]
+ A --> R --> M
+ end
+ U -->|HTTPS와 SSE| A
+ C -->|outbound WSS 연결| M
+ M -->|기존 연결로 명령| C

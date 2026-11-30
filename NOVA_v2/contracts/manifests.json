@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0",
+  "synthetic_only": true,
+  "examples": [
+    {
+      "file": "examples/01_http_message.json",
+      "schema": "schema/http.schema.json#/$defs/message"
+    },
+    {
+      "file": "examples/02_http_accepted.json",
+      "schema": "schema/http.schema.json#/$defs/accepted"
+    },
+    {
+      "file": "examples/03_hello_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/04_hello_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "runtime.hello"
+    },
+    {
+      "file": "examples/05_direct_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/06_direct_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "device.command"
+    },
+    {
+      "file": "examples/07_apply_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/08_apply_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "script.apply"
+    },
+    {
+      "file": "examples/09_start_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/10_start_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "execution.start"
+    },
+    {
+      "file": "examples/11_run_event.json",
+      "schema": "schema/event.schema.json"
+    },
+    {
+      "file": "examples/12_cancel_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/13_cancel_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "execution.cancel"
+    },
+    {
+      "file": "examples/14_revision_error.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/15_report_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/16_report_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "report.read"
+    },
+    {
+      "file": "examples/17_normalized_report.json",
+      "schema": "schema/normalized-report.schema.json"
+    },
+    {
+      "file": "examples/18_analysis.json",
+      "schema": "schema/analysis.schema.json"
+    },
+    {
+      "file": "examples/19_cycle_snapshot.json",
+      "schema": "schema/http.schema.json#/$defs/cycle"
+    },
+    {
+      "file": "examples/20_run_snapshot_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "execution.get"
+    },
+    {
+      "file": "examples/21_snapshot_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/22_snapshot_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "device.snapshot"
+    },
+    {
+      "file": "examples/23_config_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/24_config_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "configuration.update"
+    },
+    {
+      "file": "examples/25_script_read_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/26_script_read_response.json",
+      "schema": "schema/ipc-envelope.schema.json",
+      "response_action": "script.read"
+    },
+    {
+      "file": "examples/27_run_get_request.json",
+      "schema": "schema/ipc-envelope.schema.json"
+    },
+    {
+      "file": "examples/28_session_create.json",
+      "schema": "schema/http.schema.json#/$defs/session_create"
+    },
+    {
+      "file": "examples/29_session_response.json",
+      "schema": "schema/http.schema.json#/$defs/session"
+    },
+    {
+      "file": "examples/30_operation_snapshot.json",
+      "schema": "schema/http.schema.json#/$defs/operation"
+    },
+    {
+      "file": "examples/31_operation_cancel_request.json",
+      "schema": "schema/http.schema.json#/$defs/cancel_request"
+    },
+    {
+      "file": "examples/32_operation_cancel_accepted.json",
+      "schema": "schema/http.schema.json#/$defs/cancel_accepted"
+    },
+    {
+      "file": "examples/33_provider_event.json",
+      "schema": "schema/event.schema.json"
+    }
+  ]
+}

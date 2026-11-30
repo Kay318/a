@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant U as UI
+ participant G as Graph와 Tool
+ participant K as RST와 DB
+ participant C as Controller
+ participant N as IPC와 IDE
+ U->>G: 선택 스크립트 수정 요청
+ G->>C: script.read
+ C->>N: 원본 읽기
+ N-->>C: revision과 content 및 protection
+ C-->>G: 원본 snapshot
+ G->>K: 함수와 IBD 정의 및 RST 조회
+ K-->>G: readonly 근거
+ G->>G: diff 생성과 보호 검증
+ G->>C: script.apply
+ C->>N: base hash와 새 content
+ N->>N: 충돌과 보호 검사 후 원자 저장
+ N-->>C: 저장 revision 또는 충돌
+ C-->>G: 적용 결과
+ G-->>U: diff와 검증 및 실제 결과

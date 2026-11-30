@@ -1,0 +1,14 @@
+flowchart LR
+ O[operation 사용자 작업] --> C[cycle 자동 수정 순환]
+ C --> R0[run attempt 0]
+ C --> R1[run attempt 1]
+ C --> R2[run attempt 2]
+ C --> R3[run attempt 3]
+ R0 --> P0[원본 rpt와 outcome]
+ R1 --> P1[원본 rpt와 outcome]
+ R2 --> P2[원본 rpt와 outcome]
+ R3 --> P3[원본 rpt와 outcome]
+ P0 --> A[분석과 증거 및 변경 이력]
+ P1 --> A
+ P2 --> A
+ P3 --> A

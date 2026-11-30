@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "type": {
+      "const": "event"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "operation_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "event_type": {
+      "enum": [
+        "operation.updated",
+        "run.updated",
+        "cycle.updated",
+        "artifact.ready",
+        "provider.updated"
+      ]
+    },
+    "entity_type": {
+      "enum": [
+        "operation",
+        "run",
+        "cycle",
+        "artifact",
+        "provider"
+      ]
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "type",
+    "event_id",
+    "trace_id",
+    "operation_id",
+    "event_type",
+    "entity_type",
+    "entity_id",
+    "seq",
+    "observed_at",
+    "data"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "run.updated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "const": "run"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "states.schema.json#/$defs/run_state"
+              },
+              "outcome": {
+                "$ref": "states.schema.json#/$defs/outcome"
+              },
+              "attempt_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "state_version": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "state",
+              "outcome",
+              "attempt_index",
+              "state_version"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "operation.updated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "const": "operation"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "states.schema.json#/$defs/operation_state"
+              },
+              "state_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "reason_code": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "state_version",
+              "reason_code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "cycle.updated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "const": "cycle"
+          },
+          "data": {
+            "$ref": "http.schema.json#/$defs/cycle"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "artifact.ready"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "const": "artifact"
+          },
+          "data": {
+            "$ref": "domain-payloads.schema.json#/$defs/artifact"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "provider.updated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "const": "provider"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "READY",
+                  "KEY_REQUIRED",
+                  "QUOTA_LIMITED",
+                  "UNAVAILABLE",
+                  "RETRYING"
+                ]
+              },
+              "credential_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason_code": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "credential_version",
+              "reason_code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

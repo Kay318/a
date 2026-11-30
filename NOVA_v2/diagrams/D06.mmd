@@ -1,0 +1,13 @@
+flowchart TB
+ A[cycle 생성 attempt 0] --> B[점검 후 스크립트 실행]
+ B --> C[원본 rpt 수집과 판정]
+ C -->|PASS| P[COMPLETED_PASS]
+ C -->|실패| D[근거 기반 원인 분석]
+ D -->|제품 결함 또는 불명확 또는 환경 오류| S[STOPPED 근거 보관]
+ D -->|SCRIPT_ERROR| E{허용 patch와 재시험 잔여}
+ E -->|없음| S
+ E -->|있음| F[선택 스크립트만 수정]
+ F --> G{보호 및 문법과 hash 검사}
+ G -->|실패 또는 변경 없음| S
+ G -->|통과| H[저장 후 attempt 증가]
+ H --> B

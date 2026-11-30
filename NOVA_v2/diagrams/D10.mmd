@@ -1,0 +1,10 @@
+flowchart TB
+ G[Agent patch 제안] --> P[대상과 보호 영역 및 revision 검사]
+ P -->|허용| S[선택 테스트 스크립트 하나만 변경]
+ P -->|위반| X[차단 후 중지]
+ C[공통 Python 모듈 readonly] -.-> P
+ V[IBD 검증 함수와 합격 기준 readonly] -.-> P
+ K[RST와 DB readonly] -.-> P
+ S --> H[저장 hash 확인 후 실행]
+ H --> R[원본 rpt 보존]
+ R --> A[별도 분석과 최종 요약]

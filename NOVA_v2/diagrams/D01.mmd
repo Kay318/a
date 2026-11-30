@@ -1,0 +1,12 @@
+flowchart TB
+ subgraph WIN[Windows 로컬 제품]
+ UI[WebView2] -->|HTTP와 SSE| API[FastAPI 인증 상태 API]
+ API --> G[LangGraph Tool Policy]
+ G --> K[RST 검색과 SQLite 조회]
+ G --> L[LLM Provider]
+ G --> S[Agent 영속 저장소]
+ G --> C[LocalNovaController]
+ C -->|Named Pipe| P[IPC Server와 MFC Dispatch]
+ P --> A[NOVA Adapter와 기존 기능]
+ A --> D[ADB SSH SFTP와 단말기]
+ end

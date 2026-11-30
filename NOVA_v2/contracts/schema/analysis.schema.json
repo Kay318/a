@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "analysis_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "classification": {
+      "$ref": "states.schema.json#/$defs/classification"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1024
+      },
+      "maxItems": 1000
+    },
+    "script_locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "script_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "line_start": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line_end": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "script_id",
+          "revision",
+          "line_start",
+          "line_end"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1000
+    },
+    "repair_eligible": {
+      "type": "boolean"
+    },
+    "protected_baseline_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "knowledge_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "source_kind": {
+            "enum": [
+              "RST",
+              "FUNCTION_DB",
+              "IBD_RESULT_DB"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "mapping_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "source_id",
+          "source_kind",
+          "sha256",
+          "mapping_version",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "run_id",
+    "report_id",
+    "classification",
+    "reason_code",
+    "summary",
+    "evidence_refs",
+    "script_locations",
+    "repair_eligible",
+    "protected_baseline_sha256",
+    "knowledge_sources"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "repair_eligible": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "classification": {
+            "const": "SCRIPT_ERROR"
+          },
+          "evidence_refs": {
+            "minItems": 1
+          },
+          "script_locations": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

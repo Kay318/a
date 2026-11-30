@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.0",
+  "request_id": "req-demo-01",
+  "trace_id": "trace-demo-01",
+  "operation_id": "op-demo-01",
+  "type": "response",
+  "ok": true,
+  "result": {
+    "nova_instance_id": "nova-demo-01",
+    "runtime_version": "nova-version-tbd",
+    "capabilities": {
+      "schema_versions": [
+        "2.0"
+      ],
+      "actions": [
+        "runtime.hello",
+        "device.snapshot",
+        "script.read"
+      ],
+      "command_catalog_version": "catalog-synthetic-v1",
+      "source_mapping_versions": [
+        "synthetic-v1"
+      ]
+    }
+  }
+}

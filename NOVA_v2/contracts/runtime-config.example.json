@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0",
+  "mode": "local",
+  "policy_mode": "AUTO",
+  "api": {
+    "host": "127.0.0.1",
+    "port": "CONFIGURED_AT_INSTALL",
+    "authentication": "LOCAL_BOOTSTRAP_SESSION"
+  },
+  "knowledge": {
+    "rst_root": "CONFIGURED_RST_ROOT",
+    "function_db": "CONFIGURED_FUNCTION_DB.sqlite",
+    "ibd_result_db": "CONFIGURED_IBD_RESULT_DB.sqlite",
+    "readonly": true,
+    "schema_mapping_version": "TBD"
+  },
+  "script_policy": {
+    "selected_file_only": true,
+    "common_modules_readonly": true,
+    "validator_readonly": true,
+    "criteria_readonly": true,
+    "max_retries": 3
+  },
+  "llm": {
+    "provider": "TBD",
+    "endpoint": "APPROVED_ENDPOINT_TBD",
+    "model": "TBD",
+    "credential_ref": "OS_CREDENTIAL_REF",
+    "credential_version": 1
+  },
+  "features": {
+    "tc_excel": false,
+    "remote_connector": false,
+    "approval_ui": false
+  }
+}

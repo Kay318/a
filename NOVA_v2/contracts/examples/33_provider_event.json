@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0",
+  "type": "event",
+  "event_id": "evt-provider-02",
+  "trace_id": "trace-provider-02",
+  "operation_id": null,
+  "event_type": "provider.updated",
+  "entity_type": "provider",
+  "entity_id": "llm-primary",
+  "seq": 2,
+  "observed_at": "2026-11-30T12:00:00Z",
+  "data": {
+    "state": "READY",
+    "credential_version": 2,
+    "reason_code": "CREDENTIAL_UPDATED"
+  }
+}

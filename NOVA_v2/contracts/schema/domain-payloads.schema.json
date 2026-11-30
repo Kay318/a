@@ -1,0 +1,788 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "domain-payloads.schema.json",
+  "$defs": {
+    "runtime.hello.params": {
+      "type": "object",
+      "properties": {
+        "client_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "schema_version": {
+          "const": "2.0"
+        }
+      },
+      "required": [
+        "client_version",
+        "schema_version"
+      ],
+      "additionalProperties": false
+    },
+    "runtime.hello.result": {
+      "type": "object",
+      "properties": {
+        "nova_instance_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "schema_versions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "maxItems": 1000
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "maxItems": 1000
+            },
+            "command_catalog_version": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "source_mapping_versions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "schema_versions",
+            "actions",
+            "command_catalog_version",
+            "source_mapping_versions"
+          ],
+          "additionalProperties": false
+        },
+        "runtime_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "nova_instance_id",
+        "capabilities",
+        "runtime_version"
+      ],
+      "additionalProperties": false
+    },
+    "device.snapshot.params": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "device.snapshot.result": {
+      "type": "object",
+      "properties": {
+        "device_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "connection": {
+          "enum": [
+            "CONNECTED",
+            "DISCONNECTED",
+            "UNKNOWN"
+          ]
+        },
+        "configuration": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "config_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+        }
+      },
+      "required": [
+        "device_ref",
+        "connection",
+        "configuration",
+        "config_version",
+        "observed_at"
+      ],
+      "additionalProperties": false
+    },
+    "device.command.params": {
+      "type": "object",
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "command_id",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "device.command.result": {
+      "type": "object",
+      "properties": {
+        "command_state": {
+          "enum": [
+            "COMPLETED",
+            "REJECTED",
+            "UNKNOWN"
+          ]
+        },
+        "observed_state": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+        }
+      },
+      "required": [
+        "command_state",
+        "observed_state",
+        "observed_at"
+      ],
+      "additionalProperties": false
+    },
+    "configuration.update.params": {
+      "type": "object",
+      "properties": {
+        "expected_config_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "changes": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "expected_config_version",
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "configuration.update.result": {
+      "type": "object",
+      "properties": {
+        "config_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "configuration": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+        }
+      },
+      "required": [
+        "config_version",
+        "configuration",
+        "observed_at"
+      ],
+      "additionalProperties": false
+    },
+    "script.read.params": {
+      "type": "object",
+      "properties": {
+        "script_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "script_id"
+      ],
+      "additionalProperties": false
+    },
+    "script.read.result": {
+      "type": "object",
+      "properties": {
+        "script_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 262144
+        },
+        "saved": {
+          "type": "boolean"
+        },
+        "protection": {
+          "type": "object",
+          "properties": {
+            "baseline_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "protected_regions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "maxItems": 1000
+            },
+            "selected_only": {
+              "const": true
+            }
+          },
+          "required": [
+            "baseline_sha256",
+            "protected_regions",
+            "selected_only"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "script_id",
+        "revision",
+        "sha256",
+        "content",
+        "saved",
+        "protection"
+      ],
+      "additionalProperties": false
+    },
+    "script.apply.params": {
+      "type": "object",
+      "properties": {
+        "script_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "base_revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "base_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "new_content": {
+          "type": "string",
+          "maxLength": 262144
+        },
+        "new_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "protected_baseline_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "script_id",
+        "base_revision",
+        "base_sha256",
+        "new_content",
+        "new_sha256",
+        "protected_baseline_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "script.apply.result": {
+      "type": "object",
+      "properties": {
+        "script_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "saved": {
+          "const": true
+        }
+      },
+      "required": [
+        "script_id",
+        "revision",
+        "sha256",
+        "saved"
+      ],
+      "additionalProperties": false
+    },
+    "execution.start.params": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "cycle_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attempt_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "script_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "script_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "run_id",
+        "cycle_id",
+        "attempt_index",
+        "script_id",
+        "revision",
+        "script_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "execution.start.result": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "native_run_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "state": {
+          "enum": [
+            "ACCEPTED",
+            "RUNNING"
+          ]
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+        }
+      },
+      "required": [
+        "run_id",
+        "native_run_ref",
+        "state",
+        "accepted_at"
+      ],
+      "additionalProperties": false
+    },
+    "execution.get.params": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "execution.get.result": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "state": {
+          "$ref": "states.schema.json#/$defs/run_state"
+        },
+        "outcome": {
+          "$ref": "states.schema.json#/$defs/outcome"
+        },
+        "native_run_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "report_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+        }
+      },
+      "required": [
+        "run_id",
+        "state",
+        "outcome",
+        "native_run_ref",
+        "report_id",
+        "observed_at"
+      ],
+      "additionalProperties": false
+    },
+    "execution.cancel.params": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "run_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "execution.cancel.result": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "cancel_requested": {
+          "type": "boolean"
+        },
+        "actual_state": {
+          "$ref": "states.schema.json#/$defs/run_state"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+        }
+      },
+      "required": [
+        "run_id",
+        "cancel_requested",
+        "actual_state",
+        "observed_at"
+      ],
+      "additionalProperties": false
+    },
+    "report.read.params": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "expected_run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "report_id",
+        "expected_run_id"
+      ],
+      "additionalProperties": false
+    },
+    "report.read.result": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "artifact": {
+          "type": "object",
+          "properties": {
+            "artifact_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "kind": {
+              "enum": [
+                "SCRIPT",
+                "DIFF",
+                "RAW_RPT",
+                "ANALYSIS",
+                "SUMMARY"
+              ]
+            },
+            "byte_size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "media_type": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "owner_operation_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "run_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+            },
+            "transfer": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "LOCAL_HANDLE"
+                  ]
+                },
+                "handle": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "mode",
+                "handle"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "artifact_id",
+            "kind",
+            "byte_size",
+            "sha256",
+            "media_type",
+            "owner_operation_id",
+            "run_id",
+            "created_at",
+            "transfer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "report_id",
+        "run_id",
+        "complete",
+        "artifact"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "kind": {
+          "enum": [
+            "SCRIPT",
+            "DIFF",
+            "RAW_RPT",
+            "ANALYSIS",
+            "SUMMARY"
+          ]
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "media_type": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "owner_operation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+        },
+        "transfer": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "LOCAL_HANDLE"
+              ]
+            },
+            "handle": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "mode",
+            "handle"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "byte_size",
+        "sha256",
+        "media_type",
+        "owner_operation_id",
+        "run_id",
+        "created_at",
+        "transfer"
+      ],
+      "additionalProperties": false
+    },
+    "knowledge_source": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "source_kind": {
+          "enum": [
+            "RST",
+            "FUNCTION_DB",
+            "IBD_RESULT_DB"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "mapping_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "source_id",
+        "source_kind",
+        "sha256",
+        "mapping_version",
+        "ref"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

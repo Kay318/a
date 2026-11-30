@@ -1,0 +1,239 @@
+{
+  "schema_version": "2.0",
+  "transitions": {
+    "operation": {
+      "RECEIVED": [
+        "PLANNING",
+        "CANCEL_REQUESTED",
+        "FAILED"
+      ],
+      "PLANNING": [
+        "EXECUTING",
+        "PAUSED",
+        "STOPPED",
+        "FAILED",
+        "CANCEL_REQUESTED"
+      ],
+      "EXECUTING": [
+        "SUCCEEDED",
+        "FAILED",
+        "STOPPED",
+        "PAUSED",
+        "UNKNOWN",
+        "CANCEL_REQUESTED"
+      ],
+      "PAUSED": [
+        "PLANNING",
+        "EXECUTING",
+        "STOPPED",
+        "FAILED",
+        "CANCEL_REQUESTED"
+      ],
+      "UNKNOWN": [
+        "EXECUTING",
+        "SUCCEEDED",
+        "FAILED",
+        "STOPPED",
+        "CANCEL_REQUESTED"
+      ],
+      "CANCEL_REQUESTED": [
+        "CANCELLED",
+        "SUCCEEDED",
+        "FAILED",
+        "STOPPED",
+        "UNKNOWN"
+      ],
+      "SUCCEEDED": [],
+      "FAILED": [],
+      "STOPPED": [],
+      "CANCELLED": []
+    },
+    "run": {
+      "CREATED": [
+        "DISPATCHING",
+        "CANCELLED",
+        "ERROR"
+      ],
+      "DISPATCHING": [
+        "ACCEPTED",
+        "RUNNING",
+        "UNKNOWN",
+        "ERROR",
+        "CANCEL_REQUESTED"
+      ],
+      "ACCEPTED": [
+        "RUNNING",
+        "COLLECTING_REPORT",
+        "UNKNOWN",
+        "ERROR",
+        "CANCEL_REQUESTED"
+      ],
+      "RUNNING": [
+        "COLLECTING_REPORT",
+        "UNKNOWN",
+        "ERROR",
+        "CANCEL_REQUESTED"
+      ],
+      "COLLECTING_REPORT": [
+        "COMPLETED",
+        "ERROR",
+        "UNKNOWN",
+        "CANCEL_REQUESTED"
+      ],
+      "CANCEL_REQUESTED": [
+        "CANCELLED",
+        "COLLECTING_REPORT",
+        "UNKNOWN",
+        "ERROR"
+      ],
+      "UNKNOWN": [
+        "ACCEPTED",
+        "RUNNING",
+        "COLLECTING_REPORT",
+        "COMPLETED",
+        "CANCELLED",
+        "ERROR",
+        "CANCEL_REQUESTED"
+      ],
+      "COMPLETED": [],
+      "CANCELLED": [],
+      "ERROR": []
+    },
+    "cycle": {
+      "CREATED": [
+        "PRECHECK",
+        "CANCELLING",
+        "STOPPED"
+      ],
+      "PRECHECK": [
+        "RUNNING",
+        "STOPPED",
+        "CANCELLING",
+        "PAUSED"
+      ],
+      "RUNNING": [
+        "ANALYZING",
+        "STOPPED",
+        "CANCELLING",
+        "RECONCILING"
+      ],
+      "ANALYZING": [
+        "COMPLETED_PASS",
+        "REPAIRING",
+        "STOPPED",
+        "CANCELLING",
+        "PAUSED"
+      ],
+      "REPAIRING": [
+        "VALIDATING",
+        "STOPPED",
+        "CANCELLING",
+        "PAUSED"
+      ],
+      "VALIDATING": [
+        "PRECHECK",
+        "STOPPED",
+        "CANCELLING"
+      ],
+      "PAUSED": [
+        "PRECHECK",
+        "ANALYZING",
+        "REPAIRING",
+        "STOPPED",
+        "CANCELLING"
+      ],
+      "RECONCILING": [
+        "RUNNING",
+        "ANALYZING",
+        "STOPPED",
+        "CANCELLING"
+      ],
+      "CANCELLING": [
+        "CANCELLED",
+        "RECONCILING",
+        "COMPLETED_PASS",
+        "STOPPED"
+      ],
+      "COMPLETED_PASS": [],
+      "STOPPED": [],
+      "CANCELLED": []
+    }
+  },
+  "guards": [
+    {
+      "id": "G_STATE",
+      "rule": "Every update must compare state_version; same-state snapshot updates may increment version without creating an edge."
+    },
+    {
+      "id": "G_TERMINAL",
+      "rule": "Terminal records are immutable. Corrections are separate append-only correction records with source evidence."
+    },
+    {
+      "id": "G_UNKNOWN",
+      "rule": "Leaving UNKNOWN or RECONCILING requires authoritative NOVA status evidence; elapsed time is insufficient."
+    },
+    {
+      "id": "G_PAUSE",
+      "rule": "Persist resume_state in allowed outgoing states. PAUSED affects LLM orchestration only, not physical device pause."
+    },
+    {
+      "id": "G_COMPLETE",
+      "rule": "run COMPLETED requires engine ended, correct complete report, supported mapping, and PASS or FAIL outcome."
+    },
+    {
+      "id": "G_CANCEL",
+      "rule": "run CANCELLED requires confirmed physical stop or proof of never dispatched. Cancellation request is not confirmation."
+    },
+    {
+      "id": "G_RACE",
+      "rule": "If engine ended before stop, collect report and use actual result. No new retry after cancellation."
+    },
+    {
+      "id": "G_REPAIR",
+      "rule": "ANALYZING to REPAIRING requires SCRIPT_ERROR, evidence, selected-file-only patch feasibility, unchanged baseline, retry_count < 3 and no cancel."
+    },
+    {
+      "id": "G_RETRY",
+      "rule": "VALIDATING to PRECHECK requires allowed nonempty patch, changed script hash, successful static and protection checks, atomic saved revision, attempt_index increment and <=3."
+    },
+    {
+      "id": "G_LOCK",
+      "rule": "No mutation outside owning cycle while it holds instance/script ownership. UNKNOWN retains quarantine until reconciled."
+    },
+    {
+      "id": "G_RUN",
+      "rule": "Dispatch intent consumes attempt slot durably. Retransmission reuses logical run/key. New run is not allowed while prior run is UNKNOWN."
+    },
+    {
+      "id": "G_STOP",
+      "rule": "Product suspected, inconclusive, environment, protected code, validation failure, unchanged script or retry limit stops cycle."
+    },
+    {
+      "id": "G_EVIDENCE",
+      "rule": "Only authoritative snapshots may skip intermediate observed events. Audit snapshot reconciliation; never fabricate events."
+    }
+  ],
+  "attempt_index_range": [
+    0,
+    3
+  ],
+  "max_retries": 3,
+  "max_runs": 4,
+  "run_outcome_rules": {
+    "COMPLETED": [
+      "PASS",
+      "FAIL"
+    ],
+    "ERROR": [
+      "ERROR"
+    ],
+    "CANCELLED": [
+      "PENDING",
+      "UNKNOWN"
+    ],
+    "UNKNOWN": [
+      "PENDING",
+      "UNKNOWN"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+flowchart LR
+ R[RST 원천 readonly] --> K[RST 검색 index]
+ F[함수 SQLite readonly] --> Q[고정 조회 Repository]
+ I[IBD result SQLite readonly] --> Q
+ K --> T[스크립트 생성과 수정]
+ Q --> T
+ P[원본 rpt readonly] --> N[ReportAdapter 정규화]
+ N --> A[실패 원인 분석]
+ K --> A
+ Q --> A
+ A --> G[수정 가능성 gate]
+ G --> T

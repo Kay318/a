@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant U as NOVA 설정
+ participant V as OS Credential Store
+ participant A as Agent runtime
+ participant P as LLM Provider
+ U->>V: 새 key 저장과 version 증가
+ U->>A: credential version 변경 알림
+ A->>V: 다음 LLM 호출 전 key 조회
+ V-->>A: runtime secret
+ A->>P: provider 인증 호출
+ P-->>A: 응답 또는 인증 및 quota 오류
+ A-->>U: key 비포함 상태
+ Note over A,P: 기존 NOVA 테스트는 재시작하지 않음

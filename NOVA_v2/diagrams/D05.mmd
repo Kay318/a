@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant G as Graph
+ participant C as Controller
+ participant N as NOVA
+ participant R as ReportAdapter
+ G->>G: 점검과 run 예약 및 hash 고정
+ G->>C: execution.start
+ C->>N: Pipe 실행 요청
+ N-->>C: ACCEPTED와 native ref
+ C-->>G: 접수 상태
+ N->>N: 스크립트 제어와 ACC 및 IBD 검증
+ G->>C: execution.get
+ C->>N: 실제 상태와 report ref 조회
+ N-->>C: 종료와 report id
+ C-->>G: 상태 snapshot
+ G->>C: report.read
+ C->>N: expected run으로 artifact 요청
+ N-->>C: 완성된 원본 artifact ref
+ C-->>G: 원본 hash와 handle
+ G->>R: JSON parse와 원천 mapping
+ R-->>G: 판정 보존한 normalized report

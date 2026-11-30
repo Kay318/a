@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "states.schema.json",
+  "$defs": {
+    "operation_state": {
+      "enum": [
+        "RECEIVED",
+        "PLANNING",
+        "EXECUTING",
+        "SUCCEEDED",
+        "FAILED",
+        "STOPPED",
+        "CANCEL_REQUESTED",
+        "CANCELLED",
+        "PAUSED",
+        "UNKNOWN"
+      ]
+    },
+    "run_state": {
+      "enum": [
+        "CREATED",
+        "DISPATCHING",
+        "ACCEPTED",
+        "RUNNING",
+        "COLLECTING_REPORT",
+        "COMPLETED",
+        "CANCEL_REQUESTED",
+        "CANCELLED",
+        "UNKNOWN",
+        "ERROR"
+      ]
+    },
+    "cycle_state": {
+      "enum": [
+        "CREATED",
+        "PRECHECK",
+        "RUNNING",
+        "ANALYZING",
+        "REPAIRING",
+        "VALIDATING",
+        "COMPLETED_PASS",
+        "STOPPED",
+        "CANCELLING",
+        "CANCELLED",
+        "PAUSED",
+        "RECONCILING"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "PENDING",
+        "PASS",
+        "FAIL",
+        "ERROR",
+        "UNKNOWN"
+      ]
+    },
+    "classification": {
+      "enum": [
+        "SCRIPT_ERROR",
+        "PRODUCT_DEFECT_SUSPECTED",
+        "ENVIRONMENT_ERROR",
+        "INCONCLUSIVE"
+      ]
+    }
+  }
+}
